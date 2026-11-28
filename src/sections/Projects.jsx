@@ -289,7 +289,8 @@ export default function Projects() {
                 Featured Projects
               </h2>
               <p className="mt-3 text-slate-300 max-w-2xl text-base leading-relaxed">
-                Full-stack applications engineered for real-world reliability, combining robust backend logic with intuitive interfaces and applied AI.
+                 A collection of academic and personal projects showcasing my skills in web development, database management, and applied
+  machine learning.
               </p>
             </div>
 

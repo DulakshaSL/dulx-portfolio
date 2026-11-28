@@ -118,7 +118,8 @@ export default function Services() {
               Services &amp; Solutions
             </h2>
             <p className="mt-3 text-slate-300 text-base leading-relaxed">
-              Specialized technical writing, high-impact content, and production-grade full-stack web engineering delivered to standard.
+ Offering academic writing, content creation, and web development
+  services with a focus on quality, creativity, and attention to detail.
             </p>
           </div>
         </FadeUp>

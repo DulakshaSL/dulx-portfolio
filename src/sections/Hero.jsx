@@ -1,8 +1,54 @@
 // src/sections/Hero.jsx
 import { FadeUp } from "../components/Motion";
 import { profile } from "../data/profile";
-import { ArrowDownRight, Github, ChevronDown } from "lucide-react";
+import { ArrowDownRight, Github, Linkedin, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
+
+const socialButtons = [
+  {
+    href: profile.github,
+    label: "GitHub",
+    ariaLabel: "GitHub Profile",
+    icon: Github,
+    hoverClass: "hover:border-cyan-400",
+    iconHoverClass: "group-hover:text-cyan-300",
+    sheenTintClass: "via-cyan-200/20",
+  },
+  {
+    href: profile.linkedin,
+    label: "LinkedIn",
+    ariaLabel: "LinkedIn Profile",
+    icon: Linkedin,
+    hoverClass: "hover:border-sky-400",
+    iconHoverClass: "group-hover:text-sky-300",
+    sheenTintClass: "via-sky-200/20",
+  },
+];
+
+function GlassSweep({ delay = 0, tintClass = "via-white/25" }) {
+  return (
+    <>
+      {/* One-time entrance glass sheen sweeping left to right */}
+      <motion.span
+        aria-hidden="true"
+        initial={{ x: "-160%" }}
+        whileInView={{ x: "320%" }}
+        viewport={{ once: true }}
+        transition={{
+          duration: 0.85,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className={`pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent ${tintClass} to-transparent`}
+      />
+      {/* Matching one-time hover glass sweep (resets silently on mouse leave) */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent ${tintClass} to-transparent -translate-x-[160%] group-hover:translate-x-[320%] group-hover:transition-transform group-hover:duration-700 group-hover:ease-out`}
+      />
+    </>
+  );
+}
 
 export default function Hero() {
   return (
@@ -25,7 +71,7 @@ export default function Hero() {
 
               {/* Subheading / Tagline */}
               <p className="mt-4 text-xl sm:text-2xl font-semibold text-indigo-300 font-display">
-                Full-Stack Developer &amp; Creative Technologist
+                Full-Stack Developer
               </p>
 
               {/* Summary Paragraph with High Contrast & Readability */}
@@ -34,46 +80,70 @@ export default function Hero() {
               </p>
 
               {/* Action Buttons */}
-              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row md:items-start md:justify-start">
-                {/* View Projects (Refined Royal Indigo CTA) */}
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:flex-nowrap md:items-start md:justify-start">
+                {/* View Projects (Refined Royal Indigo CTA with smooth halo & glow) */}
                 <motion.a
                   href="#projects"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 20 }}
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   className="
-                    group relative inline-flex w-full items-center justify-center gap-2.5
-                    rounded-2xl bg-gradient-to-r from-[#4f46e5] to-[#4338ca] border border-indigo-400/40 px-7 py-3.5
-                    text-base font-semibold text-white shadow-[0_4px_20px_rgba(79,70,229,0.35)]
-                    hover:shadow-[0_6px_28px_rgba(79,70,229,0.55)] hover:border-indigo-300 transition-all duration-300
+                    group relative inline-flex w-full items-center justify-center gap-2 whitespace-nowrap
+                    rounded-xl bg-gradient-to-r from-[#4f46e5] to-[#4338ca] border border-indigo-400/40 px-5 py-2.5
+                    text-sm font-semibold text-white shadow-[0_4px_20px_rgba(79,70,229,0.35)]
+                    hover:shadow-[0_8px_28px_rgba(99,102,241,0.55)] hover:border-indigo-300
+                    transition-[background-color,border-color,box-shadow,color] duration-300
                     sm:w-auto overflow-hidden cursor-pointer
                   "
                 >
-                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span>View Projects</span>
-                  <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 text-indigo-200" />
+                  {/* One-time smooth radial pulse matching hero gradient */}
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: [0, 0.85, 0], scale: [0.8, 1.05, 1.2] }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.05, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none absolute inset-0 rounded-xl bg-[radial-gradient(circle_at_center,rgba(165,180,252,0.45),rgba(34,211,238,0.18)_55%,transparent_75%)]"
+                  />
+                  {/* Smooth hover aura */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-400/20 via-purple-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+                  />
+                  <span className="relative z-10">View Projects</span>
+                  <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5 text-indigo-200" />
                 </motion.a>
 
-                {/* GitHub Profile (Crisp Glass CTA) */}
-                <motion.a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 20 }}
-                  className="
-                    group relative inline-flex w-full items-center justify-center gap-2.5
-                    rounded-2xl border border-slate-700 bg-[#141b2d] px-7 py-3.5
-                    text-base font-semibold text-slate-100 backdrop-blur-xl
-                    transition-all duration-300
-                    hover:border-cyan-400 hover:bg-[#1a233a] hover:text-white
-                    sm:w-auto cursor-pointer shadow-sm
-                  "
-                >
-                  <Github className="h-4 w-4 transition-transform duration-300 group-hover:rotate-6 text-slate-300 group-hover:text-cyan-300" />
-                  <span>GitHub Profile</span>
-                </motion.a>
+                {/* Social Profile CTAs (Crisp Glass) */}
+                {socialButtons.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={item.ariaLabel}
+                      whileHover={{ scale: 1.04, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                      className={`
+                        group relative inline-flex w-full items-center justify-center gap-2 whitespace-nowrap
+                        rounded-xl border border-slate-700 bg-[#141b2d] px-5 py-2.5
+                        text-sm font-semibold text-slate-100 backdrop-blur-xl
+                        transition-[background-color,border-color,box-shadow,color] duration-300
+                        ${item.hoverClass} hover:bg-[#1a233a] hover:text-white
+                        sm:w-auto overflow-hidden cursor-pointer shadow-sm
+                      `}
+                    >
+                      <GlassSweep delay={0.65 + idx * 0.15} tintClass={item.sheenTintClass} />
+                      <Icon
+                        className={`relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:rotate-6 text-slate-300 ${item.iconHoverClass}`}
+                      />
+                      <span className="relative z-10">{item.label}</span>
+                    </motion.a>
+                  );
+                })}
               </div>
             </div>
           </FadeUp>
@@ -112,7 +182,7 @@ export default function Hero() {
                   {/* Inner Dark Card Bevel & Portrait Image */}
                   <div className="relative rounded-full overflow-hidden bg-[#0c101a] p-1">
                     <img
-                      src={`${import.meta.env.BASE_URL}profile.jpg`}
+                      src={`${import.meta.env.BASE_URL}profile.jpeg`}
                       alt="Dulaksha Wijesinghe"
                       draggable={false}
                       className="

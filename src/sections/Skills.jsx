@@ -118,12 +118,14 @@ export default function Skills() {
         <FadeUp>
           <div>
             <h2 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-              What I Excel At
+                My Technical Skills
             </h2>
 
             <p className="mt-3 text-slate-300 max-w-3xl text-base leading-relaxed">
-              My core capability spans production-grade full-stack web applications, backed by disciplined database modeling and applied machine learning integration.
-            </p>
+ My technical skills cover full-stack web development, database
+    management, and applied machine learning, developed through
+    academic learning, hands on projects, and continuous
+    self learning.            </p>
           </div>
         </FadeUp>
 

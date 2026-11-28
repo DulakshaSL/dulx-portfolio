@@ -9,13 +9,12 @@ export const services = [
   iconName: "Globe",
   image: "shots/services/web.jpg",
   description:
-    "Creating modern, responsive websites and functional web applications tailored to individual and business needs. Focused on attractive designs, smooth user experiences, and practical features that bring ideas to life. From personal portfolios and business websites to interactive web applications, delivering clean, reliable, and user-friendly digital solutions.",
+        "Creating responsive websites and functional web applications for individuals and small businesses, with a focus on clean design, usability, and practical features.",
   deliverables: [
     "Modern, responsive websites optimized for desktop, tablet, and mobile devices",
-    "Professional business websites, personal portfolios, and landing pages",
-    "Custom web applications with interactive features and practical functionality",
-    "User-friendly interfaces with clean layouts and smooth navigation",
-    "Website improvements, bug fixes, testing, and deployment assistance",
+    "Business websites, personal portfolios, and landing pages",
+    "Web applications with interactive features",
+    "Clean interfaces with simple and intuitive navigation",
   ],
     ctaText: "Start a Web Project",
     whatsappMessage: "Hi Dulaksha, I'd like to discuss developing a Web Project with you.",
@@ -23,7 +22,7 @@ export const services = [
   {
   id: "academic-writing",
   title: "Academic Projects & IT Solutions",
-  shortName: "Academic IT Support",
+  shortName: "Academic Support",
   category: "Research & Academia",
   iconName: "GraduationCap",
   image: "shots/services/academic.jpg",

@@ -36,8 +36,9 @@ export default function Contact() {
               </h2>
 
               <p className="mt-4 text-base md:text-lg text-slate-200 leading-relaxed">
-                Whether you have an ambitious product to launch, a full-stack role to fill, or need an end-to-end web system with applied AI &mdash; let's connect.
-              </p>
+ Whether you have a project in mind, a software development
+  opportunity, or an idea you'd like to bring to life, I'd love
+  to connect and explore how we can work together.              </p>
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

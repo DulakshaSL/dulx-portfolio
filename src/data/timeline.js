@@ -1,6 +1,7 @@
 export const education = [
-  { title: "BSc (Hons) Software Engineering", year: "2025", org: "Cardiff Metropolitan University" },
-  { title: "Higher Diploma in Computing and Software Engineering", year: "2024", org: "Cardiff Metropolitan University" },
+  { title: "BSc (Hons) Software Engineering", year: "2022-2025", org: "Cardiff Metropolitan University" },
+  { title: "G.C.E. Advanced Level ", year: "2019", org: " Lalith Athulathmudali College " },
+   { title: "G.C.E. Ordinary Level ", year: "2016", org: " Lalith Athulathmudali College " },
 
  
 
