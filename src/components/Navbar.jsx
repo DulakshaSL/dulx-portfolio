@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import SantaHat from "./SantaHat";
 
 const navLinks = [
   { name: "Home", href: "#home", id: "home", desc: "Overview & Intro", icon: Home },
@@ -167,8 +168,9 @@ export default function Navbar() {
             className="group flex items-center gap-2.5 text-lg font-semibold tracking-wide text-white transition select-none"
             onClick={close}
           >
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#141b2d] border border-slate-700 group-hover:border-indigo-400 transition-all duration-300 shadow-sm">
-              <Code2 className="h-4 w-4 text-indigo-400 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-500/20 to-[#141b2d] border border-red-500/40 group-hover:border-red-400 transition-all duration-300 shadow-sm">
+              <SantaHat className="pointer-events-none absolute -top-2.5 -left-2 h-5 w-5 -rotate-12 drop-shadow-[0_2px_6px_rgba(220,38,38,0.45)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+              <Code2 className="h-4 w-4 text-red-300 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
             </div>
             <div className="font-display">
               <span className="text-white font-bold tracking-tight">Dulaksha</span>

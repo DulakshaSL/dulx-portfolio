@@ -2,6 +2,7 @@
 import { ArrowUp, Github, Mail, Code2 } from "lucide-react";
 import { profile } from "../data/profile";
 import { motion } from "framer-motion";
+import SantaHat from "./SantaHat";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -17,7 +18,8 @@ export default function Footer() {
             href="#home"
             className="flex items-center gap-2 text-base font-semibold text-white group"
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+            <div className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-red-500/20 text-red-300 border border-red-500/35">
+              <SantaHat className="pointer-events-none absolute -top-2 -left-1.5 h-4 w-4 -rotate-12 drop-shadow-[0_2px_4px_rgba(220,38,38,0.4)]" />
               <Code2 className="h-4 w-4" />
             </div>
             <span className="font-display font-bold">Dulaksha<span className="text-indigo-400">.dev</span></span>
