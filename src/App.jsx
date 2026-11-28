@@ -7,10 +7,13 @@ import Timeline from "./sections/Timeline";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
 import SectionDivider from "./components/SectionDivider";
+import Snowfall from "./components/Snowfall";
 
 export default function App() {
   return (
     <div className="relative min-h-screen bg-[#0b0f19] text-slate-100 font-sans selection:bg-indigo-500/35 selection:text-white overflow-x-clip">
+      {/* December Christmas falling snowballs overlay */}
+      <Snowfall />
       {/* Clean Modern Dark Backdrop: Crisp slate gradient & technical architectural grid without bubbles */}
       <div
         className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"

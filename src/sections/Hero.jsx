@@ -1,7 +1,9 @@
 // src/sections/Hero.jsx
+import { useState } from "react";
 import { FadeUp } from "../components/Motion";
+import RewardModal from "../components/RewardModal";
 import { profile } from "../data/profile";
-import { ArrowDownRight, Github, Linkedin, ChevronDown } from "lucide-react";
+import { ArrowDownRight, Github, Linkedin, ChevronDown, Gift } from "lucide-react";
 import { motion } from "framer-motion";
 
 const socialButtons = [
@@ -51,6 +53,8 @@ function GlassSweep({ delay = 0, tintClass = "via-white/25" }) {
 }
 
 export default function Hero() {
+  const [rewardOpen, setRewardOpen] = useState(false);
+
   return (
     <section
       id="home"
@@ -113,6 +117,27 @@ export default function Hero() {
                   <span className="relative z-10">View Projects</span>
                   <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5 text-indigo-200" />
                 </motion.a>
+
+                {/* Mobile-only Christmas Reward CTA (before GitHub button) */}
+                <motion.button
+                  type="button"
+                  onClick={() => setRewardOpen(true)}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  className="
+                    group relative inline-flex w-full items-center justify-center gap-2 whitespace-nowrap
+                    rounded-xl border border-amber-400/40 bg-gradient-to-r from-[#1e2538] via-[#1b2234] to-[#141b2d] px-5 py-2.5
+                    text-sm font-semibold text-amber-100 backdrop-blur-xl shadow-[0_4px_18px_rgba(251,191,36,0.12)]
+                    hover:border-amber-300/70 hover:text-white
+                    transition-[background-color,border-color,box-shadow,color] duration-300
+                    sm:hidden overflow-hidden cursor-pointer
+                  "
+                >
+                  <GlassSweep delay={0.56} tintClass="via-amber-200/25" />
+                  <Gift className="relative z-10 h-4 w-4 text-amber-300 transition-transform duration-300 ease-out group-hover:rotate-6" />
+                  <span className="relative z-10">Claim Free Reward</span>
+                </motion.button>
 
                 {/* Social Profile CTAs (Crisp Glass) */}
                 {socialButtons.map((item, idx) => {
@@ -229,6 +254,8 @@ export default function Hero() {
           <ChevronDown className="h-5 w-5 text-indigo-300" />
         </motion.span>
       </motion.a>
+
+      <RewardModal open={rewardOpen} onClose={() => setRewardOpen(false)} />
     </section>
   );
 }
