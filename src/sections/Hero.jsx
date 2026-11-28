@@ -1,5 +1,6 @@
 // src/sections/Hero.jsx
 import { FadeUp } from "../components/Motion";
+import FrostBorder from "../components/FrostBorder";
 import { profile } from "../data/profile";
 import { ArrowDownRight, Github, Linkedin, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
@@ -10,18 +11,20 @@ const socialButtons = [
     label: "GitHub",
     ariaLabel: "GitHub Profile",
     icon: Github,
-    hoverClass: "hover:border-cyan-400",
-    iconHoverClass: "group-hover:text-cyan-300",
-    sheenTintClass: "via-cyan-200/20",
+    snowPreset: "github",
+    hoverClass: "hover:shadow-[0_0_22px_rgba(56,189,248,0.45)]",
+    iconHoverClass: "group-hover:text-white",
+    sheenTintClass: "via-white/35",
   },
   {
     href: profile.linkedin,
     label: "LinkedIn",
     ariaLabel: "LinkedIn Profile",
     icon: Linkedin,
-    hoverClass: "hover:border-sky-400",
-    iconHoverClass: "group-hover:text-sky-300",
-    sheenTintClass: "via-sky-200/20",
+    snowPreset: "linkedin",
+    hoverClass: "hover:shadow-[0_0_22px_rgba(56,189,248,0.45)]",
+    iconHoverClass: "group-hover:text-white",
+    sheenTintClass: "via-white/35",
   },
 ];
 
@@ -81,7 +84,7 @@ export default function Hero() {
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:flex-nowrap md:items-start md:justify-start">
-                {/* View Projects (Refined Royal Indigo CTA with smooth halo & glow) */}
+                {/* View Projects (Refined Royal Indigo Glass CTA with matching snow caps) */}
                 <motion.a
                   href="#projects"
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -89,29 +92,33 @@ export default function Hero() {
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   className="
                     group relative inline-flex w-full items-center justify-center gap-2 whitespace-nowrap
-                    rounded-xl bg-gradient-to-r from-[#4f46e5] to-[#4338ca] border border-indigo-400/40 px-5 py-2.5
-                    text-sm font-semibold text-white shadow-[0_4px_20px_rgba(79,70,229,0.35)]
-                    hover:shadow-[0_8px_28px_rgba(99,102,241,0.55)] hover:border-indigo-300
+                    rounded-full border border-transparent bg-transparent px-5 py-2.5
+                    text-sm font-bold text-white
+                    hover:shadow-[0_8px_28px_rgba(99,102,241,0.55)]
                     transition-[background-color,border-color,box-shadow,color] duration-300
-                    sm:w-auto overflow-hidden cursor-pointer
+                    sm:w-auto cursor-pointer
                   "
                 >
-                  {/* One-time smooth radial pulse matching hero gradient */}
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: [0, 0.85, 0], scale: [0.8, 1.05, 1.2] }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.05, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="pointer-events-none absolute inset-0 rounded-xl bg-[radial-gradient(circle_at_center,rgba(165,180,252,0.45),rgba(34,211,238,0.18)_55%,transparent_75%)]"
-                  />
-                  {/* Smooth hover aura */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-400/20 via-purple-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
-                  />
-                  <span className="relative z-10">View Projects</span>
-                  <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5 text-indigo-200" />
+                  {/* TEMPORARY CHRISTMAS FEATURE: Indigo glass-ice overlay with snow caps */}
+                  <FrostBorder roundedClass="rounded-full" variant="indigo" snowPreset="projects" />
+                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                    {/* One-time smooth radial pulse matching hero gradient */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: [0, 0.85, 0], scale: [0.8, 1.05, 1.2] }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.05, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(165,180,252,0.45),rgba(34,211,238,0.18)_55%,transparent_75%)]"
+                    />
+                    {/* Smooth hover aura */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-indigo-400/20 via-purple-400/20 to-cyan-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+                    />
+                  </span>
+                  <span className="relative z-10 drop-shadow-[0_1px_2px_rgba(30,27,75,0.6)]">View Projects</span>
+                  <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5 text-indigo-100 drop-shadow-[0_1px_2px_rgba(30,27,75,0.6)]" />
                 </motion.a>
 
                 {/* Social Profile CTAs (Crisp Glass) */}
@@ -129,18 +136,22 @@ export default function Hero() {
                       transition={{ type: "spring", stiffness: 320, damping: 24 }}
                       className={`
                         group relative inline-flex w-full items-center justify-center gap-2 whitespace-nowrap
-                        rounded-xl border border-slate-700 bg-[#141b2d] px-5 py-2.5
-                        text-sm font-semibold text-slate-100 backdrop-blur-xl
+                        rounded-full border border-transparent bg-transparent px-5 py-2.5
+                        text-sm font-bold text-white
                         transition-[background-color,border-color,box-shadow,color] duration-300
-                        ${item.hoverClass} hover:bg-[#1a233a] hover:text-white
-                        sm:w-auto overflow-hidden cursor-pointer shadow-sm
+                        ${item.hoverClass}
+                        sm:w-auto cursor-pointer
                       `}
                     >
-                      <GlassSweep delay={0.65 + idx * 0.15} tintClass={item.sheenTintClass} />
+                      {/* TEMPORARY CHRISTMAS FEATURE: Glass-ice button overlay */}
+                      <FrostBorder roundedClass="rounded-full" snowPreset={item.snowPreset} />
+                      <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                        <GlassSweep delay={0.65 + idx * 0.15} tintClass={item.sheenTintClass} />
+                      </span>
                       <Icon
-                        className={`relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:rotate-6 text-slate-300 ${item.iconHoverClass}`}
+                        className={`relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:rotate-6 text-white drop-shadow-[0_1px_2px_rgba(3,105,161,0.7)] ${item.iconHoverClass}`}
                       />
-                      <span className="relative z-10">{item.label}</span>
+                      <span className="relative z-10 drop-shadow-[0_1px_2px_rgba(3,105,161,0.7)]">{item.label}</span>
                     </motion.a>
                   );
                 })}

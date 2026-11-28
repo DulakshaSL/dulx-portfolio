@@ -1,5 +1,5 @@
 // src/sections/Services.jsx
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { services } from "../data/services";
 import { FadeUp } from "../components/Motion";
 import { motion, AnimatePresence } from "framer-motion";
@@ -54,30 +54,6 @@ export default function Services() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [totalServices]);
-
-  // Touch swipe handling for mobile
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) return;
-    const diff = touchStartX.current - touchEndX.current;
-    if (diff > 50) {
-      nextService();
-    } else if (diff < -50) {
-      prevService();
-    }
-    touchStartX.current = 0;
-    touchEndX.current = 0;
-  };
 
   // Framer Motion slide variants
   const slideVariants = {
@@ -217,12 +193,7 @@ export default function Services() {
 
         {/* 2-Column Split Showcase Card: Left Image | Right Details */}
         <FadeUp delay={0.1}>
-          <div
-            className="relative"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
+          <div className="relative">
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
                 key={activeTab}
@@ -231,7 +202,7 @@ export default function Services() {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="card-surface relative overflow-hidden rounded-3xl border border-slate-700/80 bg-[#131927] p-5 sm:p-7 md:p-8 lg:p-10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] cursor-default select-none touch-pan-y"
+                className="card-surface relative overflow-hidden rounded-3xl border border-slate-700/80 bg-[#131927] p-5 sm:p-7 md:p-8 lg:p-10 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] cursor-default select-none"
               >
                 {/* Top Subtle Hairline Gradient Beam */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent opacity-80" />
